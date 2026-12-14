@@ -131,24 +131,27 @@ def play_hangman():
     secret_word = get_word()
     # Put the mistakes_made variable here, since you'll only use it in this function
     mistakes_made = 0
-    while not word_guessed() and mistakes_made < MAX_GUESSES:
-        print(MAX_GUESSES - mistakes_made, "amount of guesses left")
-        print(print_guessed())
-        guess = input("Guess a letter:").lower()
+    letters_guessed = []
+
+    while not word_guessed() and mistakes_made < max_guesses:
+        print(max_guesses - mistakes_made, "guesses left")
+        print(print_guessed()))
+        guess = input("Guess a letter: ").lower()
         if guess in letters_guessed:
-            print("Letter already guessed")
+            print("Already guessed")
         else:
             letters_guessed.append(guess)
             if guess in secret_word:
-                print("Good Guess")
+                print("Good guess!")
             else:
-                print("Letter is not the word")
-                mistakes_made += 1
+                print("Ooh not quite.")
+                mistakes_made = mistakes_made+1
+
     if word_guessed():
-            print("You won the game the word was", secret_word)
+        print("Awesome job, you won! The word was", secret_word)
     else:
-            print("You ran out of guesses. The word was", secret_word)
-    
+        print("You lost! Maybe next time. The word was", secret_word)
+        
     #PROBLEM 2
     #Using len letters quessed would count every letter we guessed right and wrong, but mistakes made should only count wrong guesses not in the secret word without right guesses 
     #PROBLEM 4 
